@@ -15,7 +15,7 @@ import { IDFMobiliteStyles } from "./render/render-style.js";
 
 class IDFMobiliteCard extends LitElement {
     static get properties() {
-        console.log("%c Lovelace - IDF Mobilité  %c 1.0.1", "color: #FFFFFF; background: #5D0878; font-weight: 700;", "color: #fdd835; background: #212121; font-weight: 700;")
+        console.log("%c Lovelace - IDF Mobilité  %c 1.1.0", "color: #FFFFFF; background: #5D0878; font-weight: 700;", "color: #fdd835; background: #212121; font-weight: 700;")
         return {
             hass: {},
             config: {},
@@ -233,7 +233,7 @@ class IDFMobiliteCard extends LitElement {
                     const tabs = Array.from(root.querySelectorAll(".idf-message-tab"));
                     const sidebar = Array.from(root.querySelectorAll(".idf-message-sidebar-item"));
 
-                    if (!tabs.length) return;
+                    if (tabs.length <= 1) return;
 
                     // 1. Animer uniquement la sidebar
                     sidebarContainer.classList.add("idf-sidebar-slide");

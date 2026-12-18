@@ -163,7 +163,7 @@ export function parseRerFromSiri(
         ? mvj.JourneyNote[0].value
         : lineRef.substring(lineRef.indexOf("-") + 1).toLocaleUpperCase();
 
-    if (nb_departure && nb_departure != "" && rerMap[lineRef][destKey].length >= nb_departure) return;
+   // if (nb_departure && nb_departure != "" && rerMap[lineRef][destKey].length >= nb_departure) return;
 
     // --- Filtre des doublons de mission ---
     if (journeyKey && rerMap[lineRef][destKey].some(d => d.journeyKey === journeyKey)) {
@@ -189,7 +189,8 @@ export function parseRerFromSiri(
   const lines = Object.keys(rerMap).map((lineRef) => {
     const destinations = Object.keys(rerMap[lineRef]).map((destKey) => {
       const deps = rerMap[lineRef][destKey]
-        .sort((a, b) => a.minutes - b.minutes);
+        .sort((a, b) => a.minutes - b.minutes)
+        .slice(0, nb_departure ? Number(nb_departure) : undefined);
 
       let label;
 
